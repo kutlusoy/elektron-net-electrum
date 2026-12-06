@@ -288,7 +288,13 @@ Android, AppImage, source tarball) to one GitHub Release per tag.
   been forked so far; `BitcoinTestnet` and friends still carry real Bitcoin
   testnet parameters. Selecting `--testnet` today produces a client that
   behaves like genuine Bitcoin testnet Electrum, not an Elektron Net
-  testnet client.
+  testnet client. When they are forked, the Bech32 HRP is `tbe` for Testnet,
+  Testnet4 and Signet and `rbe` for regtest (not Bitcoin's `tb` and `bcrt`),
+  with `BOLT11_HRP` equal to it (`lntbe`, `lnrbe`); see `elektron-net`'s
+  `doc-elektron/CHANGELOG-bech32-hrp.md`. The HRPs of the test network
+  classes in `electrum/constants.py` are not changed before the rest of
+  their parameters (genesis hash, ports, servers) are, so that no class
+  mixes Bitcoin testnet parameters with Elektron Net addresses.
 - **Checkpoints:** `chains/mainnet/checkpoints.json` is empty. Electrum
   works correctly without checkpoints (full header sync instead of
   jump-starting from a trusted point); populating it with real Elektron Net
